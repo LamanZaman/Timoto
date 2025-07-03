@@ -68,5 +68,15 @@ namespace Timoto.Models
         public bool? IsActive { get; set; } = true;
         public DateTime? DeactivatedAt { get; set; }
 
+
+        //public CarWeeklyAvailability? WeeklyAvailability { get; set; }
+
+
+        //public ICollection<CarActivePeriod>? CarActivePeriods { get; set; }
+
+        //public Car()
+        //{
+        //    CarActivePeriods = new List<CarActivePeriod>();
+        //}
     }
 }

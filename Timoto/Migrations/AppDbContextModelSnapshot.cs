@@ -453,6 +453,39 @@ namespace Timoto.Migrations
                     b.ToTable("Cars");
                 });
 
+            modelBuilder.Entity("Timoto.Models.CarActivePeriod", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CarId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("EndDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CarId");
+
+                    b.ToTable("CarActivePeriods");
+                });
+
             modelBuilder.Entity("Timoto.Models.CarFeature", b =>
                 {
                     b.Property<int>("CarId")
@@ -497,6 +530,52 @@ namespace Timoto.Migrations
                     b.HasIndex("CarId");
 
                     b.ToTable("CarImages");
+                });
+
+            modelBuilder.Entity("Timoto.Models.CarWeeklyAvailability", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CarId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsFridayActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsMondayActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsSaturdayActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsSundayActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsThursdayActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsTuesdayActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsWednesdayActive")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CarId")
+                        .IsUnique();
+
+                    b.ToTable("CarWeeklyAvailabilities");
                 });
 
             modelBuilder.Entity("Timoto.Models.DriveType", b =>
@@ -873,6 +952,17 @@ namespace Timoto.Migrations
                     b.Navigation("VehicleType");
                 });
 
+            modelBuilder.Entity("Timoto.Models.CarActivePeriod", b =>
+                {
+                    b.HasOne("Timoto.Models.Car", "Car")
+                        .WithMany("CarActivePeriods")
+                        .HasForeignKey("CarId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Car");
+                });
+
             modelBuilder.Entity("Timoto.Models.CarFeature", b =>
                 {
                     b.HasOne("Timoto.Models.Car", "Car")
@@ -897,6 +987,17 @@ namespace Timoto.Migrations
                     b.HasOne("Timoto.Models.Car", "Car")
                         .WithMany("CarImages")
                         .HasForeignKey("CarId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Car");
+                });
+
+            modelBuilder.Entity("Timoto.Models.CarWeeklyAvailability", b =>
+                {
+                    b.HasOne("Timoto.Models.Car", "Car")
+                        .WithOne("WeeklyAvailability")
+                        .HasForeignKey("Timoto.Models.CarWeeklyAvailability", "CarId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -958,11 +1059,15 @@ namespace Timoto.Migrations
                 {
                     b.Navigation("Bookings");
 
+                    b.Navigation("CarActivePeriods");
+
                     b.Navigation("CarFeatures");
 
                     b.Navigation("CarImages");
 
                     b.Navigation("FavoritedBy");
+
+                    b.Navigation("WeeklyAvailability");
                 });
 
             modelBuilder.Entity("Timoto.Models.DriveType", b =>

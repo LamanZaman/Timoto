@@ -44,6 +44,10 @@
                     }
                 </div>
             }
+                <div style="max-width: 100%; overflow-x: auto; margin-top:60px;margin-right:40px">
+                    <div id="calendar" style="max-width: 450px; margin: auto;"></div>
+                </div>
+
             </div>
             <!-- Right: Info -->
             <div class="col-md-6">
@@ -124,8 +128,99 @@
                     <label  class="form-label">Longitude</label>
                     <input  class="form-control" value="@Model.Longitude " required  />
                 </div>
+                @* <h4>Aktiv Tarix Aralığı əlavə et</h4> *@
+
+                @* <input type="hidden" name="CarId" value="@Model.Id" /> *@
+
+                @* <div class="mb-3"> *@
+                @*     <label>Başlama Tarixi</label> *@
+                @*     <input type="date" name="NewStartDate" class="form-control" /> *@
+                @* </div> *@
+                @* <div class="mb-3"> *@
+                @*     <label>Bitmə Tarixi</label> *@
+                @*     <input type="date" name="NewEndDate" class="form-control" /> *@
+                @* </div> *@
+                @* <h4>Həftənin Günlərinə Görə Aktivlik</h4> *@
+                @* @{ *@
+                @*     var weeklyAvailability = Model.WeeklyAvailability ?? new Timoto.Models.CarWeeklyAvailability(); *@
+                @* } *@
+               
+                @* <div class="mb-3"> *@
+                  
+
+                @*     <label class="form-label fw-semibold">Həftənin Günlərinə Görə Aktivlik</label> *@
+                @*     <div class="d-flex flex-wrap gap-3"> *@
+                @*         <div class="form-check"> *@
+                @*             <input class="form-check-input" type="checkbox" name="WeeklyAvailability.IsMondayActive" id="monday" @(weeklyAvailability.IsMondayActive ? "checked" : "") /> *@
+                @*             <label class="form-check-label" for="monday">Bazar ertəsi</label> *@
+                @*         </div> *@
+
+                @*         <div class="form-check"> *@
+                @*             <input class="form-check-input" type="checkbox" name="WeeklyAvailability.IsTuesdayActive" id="tuesday" @(weeklyAvailability.IsTuesdayActive ? "checked" : "") /> *@
+                @*             <label class="form-check-label" for="tuesday">Çərşənbə axşamı</label> *@
+                @*         </div> *@
+
+                @*         <div class="form-check"> *@
+                @*             <input class="form-check-input" type="checkbox" name="WeeklyAvailability.IsWednesdayActive" id="wednesday" @(weeklyAvailability.IsWednesdayActive ? "checked" : "") /> *@
+                @*             <label class="form-check-label" for="wednesday">Çərşənbə</label> *@
+                @*         </div> *@
+
+                @*         <div class="form-check"> *@
+                @*             <input class="form-check-input" type="checkbox" name="WeeklyAvailability.IsThursdayActive" id="thursday" @(weeklyAvailability.IsThursdayActive ? "checked" : "") /> *@
+                @*             <label class="form-check-label" for="thursday">Cümə axşamı</label> *@
+                @*         </div> *@
+
+                @*         <div class="form-check"> *@
+                @*             <input class="form-check-input" type="checkbox" name="WeeklyAvailability.IsFridayActive" id="friday" @(weeklyAvailability.IsFridayActive ? "checked" : "") /> *@
+                @*             <label class="form-check-label" for="friday">Cümə</label> *@
+                @*         </div> *@
+
+                @*         <div class="form-check"> *@
+                @*             <input class="form-check-input" type="checkbox" name="WeeklyAvailability.IsSaturdayActive" id="saturday" @(weeklyAvailability.IsSaturdayActive ? "checked" : "") /> *@
+                @*             <label class="form-check-label" for="saturday">Şənbə</label> *@
+                @*         </div> *@
+
+                @*         <div class="form-check"> *@
+                @*             <input class="form-check-input" type="checkbox" name="WeeklyAvailability.IsSundayActive" id="sunday" @(weeklyAvailability.IsSundayActive ? "checked" : "") /> *@
+                @*             <label class="form-check-label" for="sunday">Bazar</label> *@
+                @*         </div> *@
+                @*     </div> *@
+                @* </div> *@
+
+
                 <button type="submit" class="btn btn-success">Update</button>
             </div>
         </div>
     </form>
 </div>
+<link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css' rel='stylesheet' />
+<script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js'></script>
+<div style="max-width: 100%; overflow-x: auto; margin-top:-40px">
+    <div id="calendar" style="max-width: 450px; margin: auto;"></div>
+</div>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var calendarEl = document.getElementById('calendar');
+
+      var calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        events: [
+    @foreach (var booking in Model.Bookings)
+    {
+        <text>
+                      {
+                              title: 'reserved',
+                          start: '@booking.StartDate.ToString("yyyy-MM-ddTHH:mm:ss")',
+                          end: '@booking.EndDate.AddMinutes(1).ToString("yyyy-MM-ddTHH:mm:ss")',
+                          color: '#dc3545'
+                      },
+        </text>
+    }
+        ]
+      });
+
+      calendar.render();
+    });
+</script>

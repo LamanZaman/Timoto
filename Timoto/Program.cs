@@ -45,7 +45,8 @@ builder.Services.AddDbContext<AppDbContext>(opt =>
 
 });
 builder.Services.Configure<StripeSettings>(builder.Configuration.GetSection("Stripe"));
-
+builder.Services.AddHttpClient();
+builder.Services.AddScoped<HuggingFaceService>();
 
 var app = builder.Build();
 
@@ -56,7 +57,8 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.UseStatusCodePagesWithReExecute("/Error/AccessDenied");
 
-builder.Services.AddSession();
+
+
 
 
 StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];

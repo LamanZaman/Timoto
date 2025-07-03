@@ -15,8 +15,8 @@ namespace Timoto.ViewModels
         public string CollectionTime { get; set; }
 
         public decimal TotalAmount { get; set; }
-
-
-
+        //calendar ucun
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
     }
 }

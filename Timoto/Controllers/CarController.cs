@@ -285,28 +285,39 @@ namespace Timoto.Controllers
         {
             var car = await _context.Cars
                 .Include(c => c.BodyType)
-
                 .Include(c => c.VehicleType)
                 .Include(c => c.FuelType)
                 .Include(c => c.TransmissionType)
                 .Include(c => c.DriveType)
                 .Include(c => c.CarFeatures)
-                .ThenInclude(cf => cf.Feature)
+                    .ThenInclude(cf => cf.Feature)
                 .Include(c => c.CarImages)
-                .FirstOrDefaultAsync(c => c.Id == id);
+                .Include(c => c.Bookings)
+                .FirstOrDefaultAsync(c => c.Id == id && !c.IsDeleted);
 
             if (car == null) return NotFound();
+
             var vm = new DetailVM
             {
                 Cars = car,
                 BookingVM = new BookingVM
                 {
                     CarId = car.Id
-                }
-
+                },
+                Bookings = car.Bookings != null
+                    ? car.Bookings
+                        .Where(b => b.Status == BookingStatus.Scheduled)
+                        .Select(b => new BookingVM
+                        {
+                            StartDate = b.StartDate,
+                            EndDate = b.EndDate
+                        }).ToList()
+                    : new List<BookingVM>()
             };
+
             return View(vm);
         }
+
 
         [Authorize]
         [HttpPost]

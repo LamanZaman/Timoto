@@ -25,6 +25,9 @@ namespace Timoto.DAL
         public DbSet<FavoriteCar> FavoriteCars { get; set; }
         public DbSet<Notification> Notifications { get; set; }
 
+        public DbSet<CarActivePeriod> CarActivePeriods { get; set; }
+        public DbSet<CarWeeklyAvailability> CarWeeklyAvailabilities { get; set; }
+
 
 
 

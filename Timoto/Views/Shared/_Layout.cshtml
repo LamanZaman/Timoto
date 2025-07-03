@@ -150,6 +150,30 @@
         <!-- header close -->
         @RenderBody()
         <!-- footer begin -->
+        @* <!-- Chatbot Trigger Button --> *@
+        @* <div id="chatbot-toggle" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999;"> *@
+        @*     <button class="btn btn-success rounded-circle" style="width: 60px; height: 60px;"> *@
+        @*         💬 *@
+        @*     </button> *@
+        @* </div> *@
+
+        @* <!-- Chatbox UI --> *@
+        @* <div id="chatbot-box" style="display: none; position: fixed; bottom: 90px; right: 20px; width: 350px; height: 500px; background: white; border: 1px solid #ccc; border-radius: 10px; box-shadow: 0 0 15px rgba(0,0,0,0.2); z-index: 9999;"> *@
+        @*     <div style="padding: 10px; background: #79CA5C; color: white; font-weight: bold; border-top-left-radius: 10px; border-top-right-radius: 10px;"> *@
+        @*         Timoto Chatbot *@
+        @*         <button id="chatbot-close" class="btn-close btn-close-white float-end" style="font-size: 0.7rem;"></button> *@
+        @*     </div> *@
+        @*     <div id="chatbot-messages" style="padding: 10px; height: 380px; overflow-y: auto; font-size: 14px;"></div> *@
+        @*     <div style="padding: 10px;"> *@
+        @*         <form id="chatbot-form"> *@
+        @*             <div class="input-group"> *@
+        @*                 <input type="text" id="chatbot-input" class="form-control" placeholder="Type your message..." required /> *@
+        @*                 <button class="btn btn-success" type="submit">Send</button> *@
+        @*             </div> *@
+        @*         </form> *@
+        @*     </div> *@
+        @* </div> *@
+
         <footer class="text-light">
             <div class="container">
                 <div class="row g-custom-x">
@@ -264,7 +288,53 @@
     @RenderSection("Scripts", required: false)
 
 
-    
+    @* <script> *@
+    @*     document.addEventListener("DOMContentLoaded", function () { *@
+    @*         const toggleBtn = document.getElementById("chatbot-toggle"); *@
+    @*         const chatBox = document.getElementById("chatbot-box"); *@
+    @*         const closeBtn = document.getElementById("chatbot-close"); *@
+    @*         const form = document.getElementById("chatbot-form"); *@
+    @*         const input = document.getElementById("chatbot-input"); *@
+    @*         const messages = document.getElementById("chatbot-messages"); *@
+
+    @*         toggleBtn.onclick = () => { *@
+    @*             chatBox.style.display = chatBox.style.display === "none" ? "block" : "none"; *@
+    @*         }; *@
+
+    @*         closeBtn.onclick = () => { *@
+    @*             chatBox.style.display = "none"; *@
+    @*         }; *@
+
+    @*                      form.onsubmit = async (e) => { *@
+    @*         e.preventDefault(); *@
+    @*         const userMessage = input.value.trim(); *@
+    @*         if (!userMessage) return; *@
+
+    @*         messages.innerHTML += `<div><strong>You:</strong> ${userMessage}</div>`; *@
+    @*         input.value = ""; *@
+
+    @*         try { *@
+    @*             const response = await fetch('/api/Chat', { *@
+    @*                 method: 'POST', *@
+    @*                 headers: { *@
+    @*                     'Content-Type': 'application/json' *@
+    @*                 }, *@
+    @*                 body: JSON.stringify({ message: userMessage }) *@
+    @*             }); *@
+
+    @*             const data = await response.json();  *@
+    @*             messages.innerHTML += `<div><strong>Bot:</strong> ${data.reply}</div>`; *@
+    @*             messages.scrollTop = messages.scrollHeight; *@
+    @*         } catch (err) { *@
+    @*             console.error(err); *@
+    @*             messages.innerHTML += `<div style="color:red;"><strong>Error:</strong> Could not reach chatbot.</div>`; *@
+    @*         } *@
+    @*     }; *@
+
+
+    @*     }); *@
+    @* </script> *@
+
     
 </body>
 

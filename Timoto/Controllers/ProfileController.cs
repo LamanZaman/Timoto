@@ -683,7 +683,9 @@ namespace Timoto.Controllers
                 .Include(c => c.DriveType)
                 .Include(c => c.TransmissionType)
                 .Include(c => c.CarFeatures)
+
                     .ThenInclude(cf => cf.Feature)
+                     .Include(c => c.Bookings)
                 .FirstOrDefault(c => c.Id == id && c.UserId == userId);
 
             if (car == null)
@@ -703,7 +705,7 @@ namespace Timoto.Controllers
             if (car == null)
                 return NotFound();
 
-            // Update only allowed fields
+
             car.DailyPrice = dailyPrice;
             car.Location = location;
 
@@ -734,8 +736,8 @@ namespace Timoto.Controllers
             {
                 success = true,
                 isActive = car.IsActive,
-                buttonText = car.IsActive == true ? "Active" : "Deactive", // ✔ doğru yazı
-                bgColor = car.IsActive == true ? "#79CA5C" : "#ccc",       // ✔ rənglər
+                buttonText = car.IsActive == true ? "Active" : "Deactive",
+                bgColor = car.IsActive == true ? "#79CA5C" : "#ccc",
                 textColor = car.IsActive == true ? "#fff" : "#000"
             });
         }

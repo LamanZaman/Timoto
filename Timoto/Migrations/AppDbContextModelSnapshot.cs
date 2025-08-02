@@ -572,8 +572,7 @@ namespace Timoto.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CarId")
-                        .IsUnique();
+                    b.HasIndex("CarId");
 
                     b.ToTable("CarWeeklyAvailabilities");
                 });
@@ -955,7 +954,7 @@ namespace Timoto.Migrations
             modelBuilder.Entity("Timoto.Models.CarActivePeriod", b =>
                 {
                     b.HasOne("Timoto.Models.Car", "Car")
-                        .WithMany("CarActivePeriods")
+                        .WithMany()
                         .HasForeignKey("CarId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -996,8 +995,8 @@ namespace Timoto.Migrations
             modelBuilder.Entity("Timoto.Models.CarWeeklyAvailability", b =>
                 {
                     b.HasOne("Timoto.Models.Car", "Car")
-                        .WithOne("WeeklyAvailability")
-                        .HasForeignKey("Timoto.Models.CarWeeklyAvailability", "CarId")
+                        .WithMany()
+                        .HasForeignKey("CarId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -1059,15 +1058,11 @@ namespace Timoto.Migrations
                 {
                     b.Navigation("Bookings");
 
-                    b.Navigation("CarActivePeriods");
-
                     b.Navigation("CarFeatures");
 
                     b.Navigation("CarImages");
 
                     b.Navigation("FavoritedBy");
-
-                    b.Navigation("WeeklyAvailability");
                 });
 
             modelBuilder.Entity("Timoto.Models.DriveType", b =>

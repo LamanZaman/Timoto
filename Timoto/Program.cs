@@ -48,7 +48,21 @@ builder.Services.Configure<StripeSettings>(builder.Configuration.GetSection("Str
 builder.Services.AddHttpClient();
 builder.Services.AddScoped<HuggingFaceService>();
 
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll", policy =>
+    {
+        policy.AllowAnyOrigin()
+           .AllowAnyMethod()
+           .AllowAnyHeader();
+    });
+});
+
 var app = builder.Build();
+
+
+app.UseCors("AllowAll");
 
 app.UseStaticFiles();
 app.UseRouting();
